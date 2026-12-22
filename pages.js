@@ -36,9 +36,9 @@ const titles = {
 export const home = {
   id: "",
   path: "/",
-  title: "Toolkit – 127 Free PDF, Image and Everyday Tools",
+  title: "toolkit99 – 99+ Free PDF, Image and Everyday Tools",
   description:
-    "Merge and compress PDFs, resize images, format text, calculate percentages and convert units. Use 127 free tools directly in your browser.",
+    "Merge and compress PDFs, resize images, format text, calculate percentages and convert units. Use 99+ free tools directly in your browser.",
 };
 const snippets = {
   0: "Combine PDF files into one document. Rearrange files before merging and download the finished PDF without uploading your documents.",
@@ -89,7 +89,7 @@ const main = tools.map((t) => {
     id: t.id,
     path: href(t),
     t,
-    title: name + " | Toolkit",
+    title: name + " | toolkit99",
     description,
     heading: t.name,
     note,
@@ -100,7 +100,7 @@ export const target = {
   id: special,
   path: "/" + special + "/",
   heading: "Compress PDF to 200KB",
-  title: "Compress PDF to 200KB Online Free | Toolkit",
+  title: "Compress PDF to 200KB Online Free | toolkit99",
   description:
     "Check if your PDF is under 200KB and shrink larger scans in your browser. See the exact byte count before downloading. No upload or watermark.",
   note: "For a form that says “under 200KB”, aim for fewer than 200,000 bytes. A file shown as 198 KB by some devices can still contain 202,752 bytes. This tool checks the actual byte count.",
@@ -119,7 +119,7 @@ export const categoryPages = groups
         "Text and Code Tools – Count, Format and Convert",
         "Free Calculators for Work, Study and Finance",
         "Unit Converters for Length, Weight, Time and More",
-      ][g] + " | Toolkit",
+      ][g] + " | toolkit99",
     description: [
       "Combine and split documents, compress scans, sign pages and export images. Browse all 24 PDF tools.",
       "Prepare a photo for a form, adjust colour, add a watermark or convert image formats with 31 browser tools.",
@@ -132,8 +132,8 @@ export const categoryPages = groups
 export const info = [
   [
     "about",
-    "About Toolkit",
-    "How Toolkit processes documents and images, calculates estimates and handles file transfers.",
+    "About toolkit99",
+    "How toolkit99 processes documents and images, calculates estimates and handles file transfers.",
   ],
   [
     "privacy",
@@ -149,7 +149,7 @@ export const info = [
   id,
   heading,
   description,
-  title: heading + (id === "about" ? "" : " | Toolkit"),
+  title: heading + (id === "about" ? "" : " | toolkit99"),
   path: "/" + id + "/",
 }));
 export const pages = [home, ...main, target, ...categoryPages, ...info];
@@ -157,7 +157,7 @@ export const byPath = (path) => pages.find((p) => p.path === path);
 export const notFound = {
   id: "404",
   path: "/404/",
-  title: "Page not found | Toolkit",
+  title: "Page not found | toolkit99",
   heading: "Page not found",
   description: "Choose a tool from the directory.",
 };

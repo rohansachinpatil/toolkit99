@@ -58,7 +58,7 @@ for (const page of [...pages, notFound]) {
               : page.id
                 ? "WebPage"
                 : "WebSite",
-      name: page.t ? page.heading : page.id ? page.heading : "Toolkit",
+      name: page.t ? page.heading : page.id ? page.heading : "toolkit99",
       url,
       description: page.description,
       inLanguage: "en",
@@ -76,7 +76,7 @@ for (const page of [...pages, notFound]) {
     schema.push({
       "@type": "BreadcrumbList",
       itemListElement: [
-        ["Toolkit", "/"],
+        ["toolkit99", "/"],
         [cat.heading, cat.path],
         [page.heading, page.path],
       ].map(([name, path], i) => ({
@@ -100,7 +100,7 @@ for (const page of [...pages, notFound]) {
     head +=
       '<link rel="canonical" href="' +
       url +
-      '"><meta property="og:site_name" content="Toolkit"><meta property="og:type" content="website"><meta property="og:url" content="' +
+      '"><meta property="og:site_name" content="toolkit99"><meta property="og:type" content="website"><meta property="og:url" content="' +
       url +
       '"><meta property="og:title" content="' +
       title +

@@ -146,7 +146,7 @@ function Brand() {
       <span>
         <Wrench />
       </span>
-      toolkit<i>.</i>
+      toolkit99<i>.</i>
     </a>
   );
 }
@@ -300,7 +300,7 @@ function Home({ route }) {
             <Search />
             <input
               aria-label="Search tools"
-              placeholder="Search 127 tools"
+              placeholder="Search 99+ tools"
               ref={input}
               value={q}
               onChange={(e) => {
@@ -409,7 +409,7 @@ function Home({ route }) {
               >
                 {v}
                 <span>
-                  {i ? tools.filter((t) => t.g === i - 1).length : tools.length}
+                  {i ? tools.filter((t) => t.g === i - 1).length : "99+"}
                 </span>
               </button>
             ))}
@@ -432,11 +432,11 @@ function Home({ route }) {
             {[
               [
                 "Where do my files go?",
-                "All 127 tools process your inputs in this browser. Only Send a file uploads a file when you request a code. Recent tools stores the names of tools you open on this device.",
+                "Our 99+ tools process your inputs in this browser. Only Send a file uploads a file when you request a code. Recent tools stores the names of tools you open on this device.",
               ],
               [
                 "How does file transfer work?",
-                "Upload up to 10 MB. Open Toolkit on your other device and enter the code under Receive with code. Anyone with site access and the code can redeem it once. Files are removed on retrieval. Unclaimed transfers expire in 10 minutes and are cleaned up automatically or on later requests.",
+                "Upload up to 10 MB. Open toolkit99 on your other device and enter the code under Receive with code. Anyone with site access and the code can redeem it once. Files are removed on retrieval. Unclaimed transfers expire in 10 minutes and are cleaned up automatically or on later requests.",
               ],
               [
                 "Can I compress a PDF to exactly 200 KB?",

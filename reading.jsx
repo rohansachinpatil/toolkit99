@@ -51,7 +51,7 @@ export function Help({ page }) {
 export function Footer() {
   return (
     <footer className="site-end">
-      <a href="/">Toolkit</a>
+      <a href="/">toolkit99</a>
       {info.map((i) => (
         <a href={i.path} key={i.id}>
           {i.id === "about"
@@ -74,7 +74,7 @@ export function Article({ page }) {
         <>
           <h2>Tools and local storage</h2>
           <p>
-            The 127 tools run in your browser. Toolkit does not send the
+            Our 99+ tools run in your browser. toolkit99 does not send the
             documents, images, text or values entered into those tools to the
             transfer server. This browser stores your theme and up to four
             recently opened tool names. Use Clear beside Recent to remove them.
@@ -93,14 +93,14 @@ export function Article({ page }) {
           <p>
             The hosting service receives normal page requests, which can include
             the requested URL, IP address and browser details. Keep personal
-            data out of URLs. Toolkit currently loads no advertising or
+            data out of URLs. toolkit99 currently loads no advertising or
             analytics scripts.
           </p>
         </>
       ) : page.id === "about" ? (
         <>
           <p>
-            Toolkit brings common document, photo and calculation tasks together
+            toolkit99 brings common document, photo and calculation tasks together
             in one browser tab. The tools work locally so you can try several
             settings without uploading the same document each time.
           </p>
@@ -128,7 +128,7 @@ export function Article({ page }) {
         </>
       ) : page.id === "404" ? (
         <p>
-          That page isn’t in the directory. <a href="/">Search all 127 tools</a>
+          That page isn’t in the directory. <a href="/">Search all 99+ tools</a>
           .
         </p>
       ) : (

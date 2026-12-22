@@ -1,6 +1,6 @@
-# Launching Toolkit on your domain
+# Launching toolkit99 on your domain
 
-The preview is private. The site contains 127 canonical tools, a separate PDF size checker, five category pages, the homepage, a PDF guide, About and Privacy. Ad serving is off. The current build does not send requests to an ad network.
+The preview is private. The site contains 99+ canonical tools, a separate PDF size checker, five category pages, the homepage, a PDF guide, About and Privacy. Ad serving is off. The current build does not send requests to an ad network.
 
 ## Vercel
 

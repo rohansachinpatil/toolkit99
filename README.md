@@ -1,4 +1,4 @@
-# toolkit.
+# toolkit99.
 
 A React and Vite utility site. The directory contains 24 PDF tools, 31 image tools, 33 text and code tools, 23 calculators and 16 converters. The eye mascot follows the pointer, blinks, and responds to taps. Press / to search, or open a tool by its direct URL. Legacy hash links are forwarded to the equivalent page.
 
@@ -37,7 +37,7 @@ To repeat the Chrome checks, run the build, then start the preview.
 npx vite preview --port 4179 --strictPort
 ```
 
-In another terminal, run `node check.mjs` with Chrome installed. It exercises the 127 tool screens with generated samples, checks the merged page count, extracted text and audio duration, and tries redeeming a transfer twice. A 404 on the second redemption is expected. `node look.mjs` captures local responsive screenshots. The test scripts write their reports and images one directory above this folder.
+In another terminal, run `node check.mjs` with Chrome installed. It exercises the 99+ tool screens with generated samples, checks the merged page count, extracted text and audio duration, and tries redeeming a transfer twice. A 404 on the second redemption is expected. `node look.mjs` captures local responsive screenshots. The test scripts write their reports and images one directory above this folder.
 
 ## Components
 
