@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+
+Search-Previews.html
+
+.env*
+.vercel/
+.openai/

@@ -1,0 +1,38 @@
+{
+  "name": "toolkit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "latest",
+    "class-variance-authority": "latest",
+    "clsx": "latest",
+    "diff": "latest",
+    "framer-motion": "latest",
+    "jszip": "latest",
+    "lucide-react": "latest",
+    "marked": "latest",
+    "mespeak": "^2.0.2",
+    "number-to-words": "latest",
+    "pdf-lib": "latest",
+    "pdfjs-dist": "5.4.624",
+    "playwright": "latest",
+    "qrcode": "latest",
+    "radix-ui": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "tailwind-merge": "latest",
+    "vite": "^7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "latest",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

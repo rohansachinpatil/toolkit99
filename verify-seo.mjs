@@ -1,0 +1,32 @@
+import { siteOrigin } from "./origin.mjs";
+import {readFileSync as read} from 'node:fs'
+import assert from 'node:assert/strict'
+import {pages,categoryPages,home,target} from './pages.js'
+import handler from './dist/server/index.js'
+const base=siteOrigin
+const get=path=>handler.fetch(new Request(new URL(path,base)),{})
+const sitemap=await (await get('/sitemap.xml')).text()
+assert.equal(sitemap.match(/<loc>/g).length,pages.length)
+assert((await (await get('/robots.txt')).text()).includes(base+'/sitemap.xml'))
+let targets=new Set(),titles=new Set(),descriptions=new Set()
+for(let page of pages){
+ let res=await get(page.path);assert.equal(res.status,200)
+ let html=await res.text()
+ assert.equal(html,read('dist/client'+page.path+'index.html','utf8'))
+ assert(sitemap.includes('<loc>'+base+page.path+'</loc>'))
+ assert.equal(html.match(/<h1[ >]/g)?.length,1,page.path)
+ assert(html.includes('rel="canonical" href="'+base+page.path+'"'))
+ const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
+ assert.equal(graph[0].url,base+page.path)
+ if(page.t){assert.equal(graph[1].itemListElement.at(-1).item,base+page.path);assert(html.includes('<form'))}
+ titles.add(html.match(/<title>(.*?)<\/title>/)[1]);descriptions.add(html.match(/name="description" content="([^"]+)"/)[1])
+ for(let [,path] of html.matchAll(/<a [^>]*?href="(\/[^"#?]*)/g))targets.add(path)
+}
+assert.equal(pages.length,titles.size);assert.equal(pages.length,descriptions.size)
+for(let p of targets)assert(pages.some(o=>o.path===p),'Missing '+p)
+for(let p of pages)assert(targets.has(p.path),'Orphan '+p.path)
+assert.equal((await get('/missing-page/')).status,404)
+assert.equal((await get('/merge-pdf')).status,301)
+assert.equal((await get('/ads.txt')).status,process.env.ADSENSE_PUBLISHER_ID?200:404)
+console.log('Verified',pages.length,'pages, titles, descriptions, structured data, canonical tags, sitemap, links, status codes and ads.txt state.')
+
