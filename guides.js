@@ -1,12 +1,12 @@
 // Each note describes an actual input, output or trade-off of this tool.
-export const notes=`Add a cover sheet first and the supporting documents next. Move the files up or down to set the reading order. Two PDFs of three and five pages produce one eight-page document.
+export const notes=`Add a cover sheet first and the supporting documents next. Move the files up or down to set the reading order. Two PDFs of three and five pages produce one eight-page document. The files are combined on your device, so there is no document upload. Check the resulting page order before submitting a combined application.
 A six-page document split every two pages gives three PDFs in a ZIP. For individual pages leave the group size at one. The last part can be shorter than the others.
 Enter 1,3-5 to keep the cover and pages three through five. Count from the first page of the file, even if the printed page numbers begin later.
 To remove a blank cover and a trailing blank sheet from a ten-page file, enter 1,10. At least one page must remain.
 Pick 90° for a quarter turn clockwise or 270° for a quarter turn anticlockwise. Every page turns together. Extract a single page first if only one scan is sideways.
 Use this when a scanner saved the last sheet first. A file ordered 3, 2, 1 becomes 1, 2, 3. Page contents stay upright.
-Set a target size in KB. Start with Keep text for selectable documents or Balanced for scans. Check the actual result before uploading it to a form.
-This renders each complete page as a JPEG, including text and graphics. Unzip the result to use a page as a photo. For crisp diagrams try PNG.
+Set a target size in KB. Start with Keep text for selectable documents or Balanced for scans. Check the actual result before uploading it to a form. Compression may rasterize pages in scan modes, so selectable text and sharpness can be lost. If the target cannot be met, try a higher size limit or remove unnecessary pages first.
+This renders each complete page as a JPEG, including text and graphics. Unzip the result to use a page as a photo. For crisp diagrams try PNG. The conversion runs locally and the resulting JPEGs contain pixels, not selectable PDF text.
 Choose PNG for screenshots and diagrams with fine edges. Each page becomes its own image in a ZIP. The images contain pixels, so text is no longer selectable.
 Add the photos in reading order. Move the front of an ID above the back to make a two-page PDF. Each photo gets a separate page.
 Use the ordering controls to arrange screenshots before making a PDF. The page proportions follow the source image, so portrait and landscape pages can share a document.
@@ -23,7 +23,7 @@ Enter 3 1 2 to move the third page to the front. Only the page numbers you enter
 Read the page count and file size before submitting a form. Title, author and other document properties appear when the PDF provides them.
 Flatten a filled form to keep its current field values visible when opened in another viewer. Save an editable original in case you need to change an answer.
 Enter all for the entire document or 2,4-6 for individual pages two, four, five and six. Each PDF in the archive keeps its original page number in the filename.
-Try 20 KB for a small application photo and compare the result with the original. The JPEG encoder lowers quality and can reduce dimensions to approach a tight limit.
+Try 20 KB for a small application photo and compare the result with the original. The JPEG encoder lowers quality and can reduce dimensions to approach a tight limit. Check both the final file size and the minimum pixel dimensions required by your application. Very small target sizes can make fine text or faces hard to read.
 For a 1200 × 800 photo, choose 600 × 400 to halve both dimensions without distortion. Crop first if the target has a different aspect ratio.
 Pick 1/1 for a square or 9/16 for a vertical story. This keeps the middle of the image, so check that faces near the edges still fit.
 Use JPEG for photographs when the destination requires a .jpg file. Transparent pixels become white. Keep a PNG copy if you need transparency.

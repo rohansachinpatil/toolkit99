@@ -277,7 +277,7 @@ function Home({ route }) {
       <div className="hero">
         <div className="wrap">
           <Art />
-          <h1>What do you need to do?</h1>
+          <h1>Free PDF, image &amp; everyday tools</h1>
           <div className="finder" data-shadow="box">
             <Search />
             <input
