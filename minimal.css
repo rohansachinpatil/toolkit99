@@ -3,14 +3,6 @@
   --frost: color-mix(in srgb, var(--paper) 89%, transparent);
   --link: #3048ae;
 }
-:root[data-mode="dark"] {
-  --link: #aebeff;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-mode="auto"] {
-    --link: #aebeff;
-  }
-}
 header {
   background: color-mix(in srgb, var(--paper) 48%, transparent);
   border-color: var(--line);

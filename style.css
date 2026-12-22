@@ -19,28 +19,6 @@
   background: var(--bg);
   letter-spacing: -0.025em;
 }
-:root[data-mode="dark"] {
-  color-scheme: dark;
-  --paper: #202430;
-  --bg: #13161f;
-  --text: #f7f8fe;
-  --muted: #b1b9cb;
-  --edge: #323745;
-  --soft: #22344e;
-  --blue: #55a1ff;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-mode="auto"] {
-    color-scheme: dark;
-    --paper: #202430;
-    --bg: #13161f;
-    --text: #f7f8fe;
-    --muted: #b1b9cb;
-    --edge: #323745;
-    --soft: #22344e;
-    --blue: #55a1ff;
-  }
-}
 body {
   min-width: 300px;
 }

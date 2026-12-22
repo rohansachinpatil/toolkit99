@@ -8,9 +8,8 @@ import { motion, MotionConfig } from "framer-motion";
 import {
   Wrench,
   Send,
-  Monitor,
   Sun,
-  Moon,
+
   Search,
   X,
   ChevronUp,
@@ -151,34 +150,17 @@ function Brand() {
   );
 }
 function Header() {
-  let [mode, set] = useState("light"),
-    [up, show] = useState(false);
-  useEffect(() => set(read("theme", "light")), []);
-  useEffect(() => {
-    document.documentElement.dataset.mode = mode;
-    store("theme", mode);
-  }, [mode]);
+  let [up, show] = useState(false);
   useEffect(() => {
     const fn = () => show(scrollY > 660);
     window.addEventListener("scroll", fn);
     return () => window.removeEventListener("scroll", fn);
   }, []);
-  let I = { auto: Monitor, dark: Moon, light: Sun }[mode];
   return (
     <>
       <header>
         <nav>
           <Brand />
-          <button
-            className="theme"
-            aria-label={"Theme " + mode + ", switch theme"}
-            onClick={() =>
-              set({ auto: "dark", dark: "light", light: "auto" }[mode])
-            }
-          >
-            <I />
-            <span>{mode}</span>
-          </button>
           <Button asChild>
             <a href="/#transfer">
               <Send />
@@ -764,3 +746,6 @@ if (!import.meta.env.SSR) {
     document.title = (byPath(path) || notFound).title;
   }
 }
+
+
+
