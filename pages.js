@@ -16,14 +16,14 @@ const titles = {
   10: "PNG to PDF Converter",
   11: "PDF to Text Converter – Extract Selectable Text",
   14: "Sign PDF Online – Draw a Signature",
-  24: "Compress Image to 20KB, 50KB or a Custom Size",
+  24: "Compress Image Online to 20KB, 50KB or Any Size",
   25: "Resize Image Online by Width and Height",
-  37: "Remove White Background – Transparent PNG",
-  38: "Passport Photo Maker – 35 × 45 mm Print Sheet",
+  37: "Remove White Background from Image – Free PNG",
+  38: "Passport Photo Maker Online – 35 × 45 mm",
   45: "YouTube Thumbnail Resizer – 1280 × 720",
-  54: "Reduce Image Size to 100KB Online",
+  54: "Compress Image to 100KB Online Free",
   55: "Word Counter – Characters, Lines and Reading Time",
-  64: "JSON Formatter and Validator",
+  64: "JSON Formatter & Validator Online",
   76: "Free QR Code Generator – Download PNG",
   81: "Text to Speech – English WAV Download",
   92: "Loan EMI Calculator – Monthly Repayment Estimate",
@@ -36,9 +36,9 @@ const titles = {
 export const home = {
   id: "",
   path: "/",
-  title: "toolkit99 – 99+ Free PDF, Image and Everyday Tools",
+  title: "Free Online PDF & Image Tools, Calculators | toolkit99",
   description:
-    "Merge and compress PDFs, resize images, format text, calculate percentages and convert units. Use 99+ free tools directly in your browser.",
+    "Merge PDFs, compress photos, resize images, format JSON and use calculators. 99+ free online tools process inputs locally in your browser.",
 };
 const snippets = {
   0: "Combine PDF files into one document. Rearrange files before merging and download the finished PDF without uploading your documents.",
