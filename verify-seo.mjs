@@ -16,6 +16,8 @@ for(let page of pages){
  assert(sitemap.includes('<loc>'+base+page.path+'</loc>'))
  assert.equal(html.match(/<h1[ >]/g)?.length,1,page.path)
  assert(html.includes('rel="canonical" href="'+base+page.path+'"'))
+ assert(html.includes('property="og:url" content="'+base+page.path+'"'),page.path+' Open Graph URL')
+ assert(!/name="robots" content="noindex"/.test(html),page.path+' unexpectedly noindex')
  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
  assert.equal(graph[0].url,base+page.path)
  if(page.t){assert.equal(graph[1].itemListElement.at(-1).item,base+page.path);assert(html.includes('<form'))}
