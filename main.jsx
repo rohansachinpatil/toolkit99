@@ -1,4 +1,4 @@
-import { target, byPath, categoryPages, href, home, notFound } from "./pages";
+import { target, sizePages, byPath, categoryPages, href, home, notFound } from "./pages";
 import { Help, Footer, Article } from "./reading";
 import Breadcrumb from "@/components/ui/breadcrumb";
 import DotBackground from "./components/ui/dot-background";
@@ -374,7 +374,11 @@ function Home({ route }) {
         </section>
         <div className="size-link">
           <a href={target.path}>Compress PDF to 200KB</a>
-          <a href="/reduce-to-100-kb/">Reduce a photo to 100KB</a>
+          <a href="/reduce-image-to-50kb/">Reduce a photo to 50KB</a>
+          <a href="/passport-photo-maker/">Passport photo maker</a>
+          {sizePages.map((s) => (
+            <a href={s.path} key={s.id}>{s.heading}</a>
+          ))}
           <a href="/how-to-reduce-pdf-size/">PDF size guide</a>
         </div>
         <Transfer />
@@ -442,7 +446,7 @@ function Home({ route }) {
 }
 function Tool({ page }) {
   const t = page.t,
-    fixed = page === target;
+    fixed = page === target || page.kb != null;
   const [progress, report] = useState("");
   const n = t.index,
     isFile = n < 55,
@@ -450,7 +454,7 @@ function Tool({ page }) {
     text = n >= 55 && n < 88 && ![74, 75, 78, 80].includes(n);
   const [files, setFiles] = useState([]),
     [str, type] = useState(""),
-    [p, params] = useState(t.params.map((f) => f.value)),
+    [p, params] = useState(t.params.map((f, i) => (i === 0 && page.kb ? String(page.kb) : f.value))),
     [sig, sign] = useState(null),
     [out, result] = useState(null),
     [busy, wait] = useState(false),
@@ -518,9 +522,11 @@ function Tool({ page }) {
       <div className="title">
         <h1>{page.heading}</h1>
         <p>
-          {fixed
+          {page === target
             ? "Check the file size and shrink a PDF for a strict 200KB limit."
-            : t.desc}
+            : page.kb || page.id === "passport-photo-20kb"
+              ? page.note
+              : t.desc}
         </p>
       </div>
       <form onSubmit={run}>

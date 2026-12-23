@@ -49,7 +49,7 @@ for (const page of [...pages, notFound]) {
   const schema = [
     {
       "@type":
-        page.id === "how-to-reduce-pdf-size"
+        page.id === "how-to-reduce-pdf-size" || page.id.startsWith("blog/")
           ? "Article"
           : page.t
             ? "WebApplication"

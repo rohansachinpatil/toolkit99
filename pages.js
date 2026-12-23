@@ -19,12 +19,13 @@ const titles = {
   24: "Compress Image to 20KB, 50KB or a Custom Size",
   25: "Resize Image Online by Width and Height",
   37: "Remove White Background – Transparent PNG",
-  38: "Passport Photo Maker – 35 × 45 mm Print Sheet",
+  38: "Passport Size Photo Maker Online Free (35x45mm)",
   45: "YouTube Thumbnail Resizer – 1280 × 720",
-  54: "Reduce Image Size to 100KB Online",
+  54: "Reduce Image Size to 100KB Online Free",
+  52: "Signature Maker for Online Forms – Clean & Resize",
   55: "Word Counter – Characters, Lines and Reading Time",
   64: "JSON Formatter and Validator",
-  76: "Free QR Code Generator – Download PNG",
+  76: "QR Code Generator Online Free",
   81: "Text to Speech – English WAV Download",
   92: "Loan EMI Calculator – Monthly Repayment Estimate",
   99: "Age Calculator by Date of Birth",
@@ -50,12 +51,13 @@ const snippets = {
   24: "Reduce photo size in KB for online forms. Set a target such as 20KB or 50KB and compare your original photo with the compressed JPEG.",
   25: "Resize an image to exact pixel dimensions. Enter the width and height, then download a resized copy from your browser.",
   37: "Turn a white background transparent and download a PNG. Adjust the threshold for off-white areas and compare the result.",
-  38: "Make a 35 × 45 mm passport photo from a portrait. Download a single photo or six on one print sheet, sized for 300 dpi printing.",
-  54: "Compress a photo for a 100KB file limit. Compare the original with the smaller JPEG and check the final dimensions before submitting.",
+  38: "Make a passport size photo (35x45mm, 300dpi) from any photo. Free, print-ready, no upload.",
+  52: "Clean a scanned signature and resize it for SSC, bank and exam form uploads. Free.",
+  54: "Compress JPG/PNG photo under 100KB for govt and exam forms. Free, works on mobile.",
   55: "Count words, characters and lines in a draft. Get an estimated reading time as well as a word count, directly in your browser.",
   64: "Format nested JSON with indentation and check for syntax errors. Paste an object or array and copy the formatted output.",
   73: "Translate letters and digits to Morse code, or decode a sequence of dots and dashes. Use a slash to separate words.",
-  76: "Create and download a QR code for a URL or text. The image is generated in your browser without a redirect service.",
+  76: "Create a QR code for link, UPI, WhatsApp or text. Free download, no expiry.",
   92: "Estimate a monthly loan payment using the amount borrowed, the annual interest rate and the term in months. Fees are excluded.",
   111: "Convert kilometres, metres, miles, feet, inches and other lengths. Choose both units and get a result without rounding to whole numbers.",
   112: "Convert kilograms to pounds, grams to ounces or tonnes to kilograms. Switch the source and destination units to convert back.",
@@ -105,6 +107,20 @@ export const target = {
     "Check if your PDF is under 200KB and shrink larger scans in your browser. See the exact byte count before downloading. No upload or watermark.",
   note: "For a form that says “under 200KB”, aim for fewer than 200,000 bytes. A file shown as 198 KB by some devices can still contain 202,752 bytes. This tool checks the actual byte count.",
 };
+// Size-specific landing pages: same tool, preset target KB (param 0 hidden).
+const sizeDefs = [
+  [6, 100, "compress-pdf-to-100kb", "Compress PDF to 100KB", "Compress PDF to 100KB Online Free | toolkit99", "Reduce PDF under 100KB for strict form limits. Free, no sign-up, browser-based.", "Many exam and job forms accept PDFs only up to 100KB. Upload your file and toolkit99 shrinks it below 100KB right in your browser — nothing is uploaded."],
+  [6, 500, "compress-pdf-to-500kb", "Compress PDF to 500KB", "Compress PDF to 500KB Online Free | toolkit99", "Shrink a large PDF under 500KB while keeping pages readable. Free online compressor.", "Scanned documents often cross 500KB. Compress them here and check the exact size before downloading."],
+  [6, 1000, "compress-pdf-to-1mb", "Compress PDF to 1MB", "Compress PDF to 1MB Online Free | toolkit99", "Reduce PDF size to under 1MB for email and form uploads. Free, private, no watermark.", "Email and portals cap attachments at 1MB. Bring your PDF under the limit in one click."],
+  [6, 2000, "compress-pdf-to-2mb", "Compress PDF to 2MB", "Compress PDF to 2MB Online Free | toolkit99", "Compress big PDFs under 2MB online free. Keep text selectable, download instantly.", "Project reports and portfolios get rejected over 2MB. Shrink yours without losing readability."],
+  [54, 20, "reduce-image-to-20kb", "Reduce Image to 20KB", "Reduce Image to 20KB Online Free | toolkit99", "Compress photo/signature under 20KB for SSC, railway and bank forms. Free.", "Signature uploads often must be under 20KB. Resize and compress yours to fit exactly."],
+  [54, 50, "reduce-image-to-50kb", "Reduce Image to 50KB", "Reduce Image to 50KB Online Free | toolkit99", "Shrink JPG photo under 50KB for online exam forms. Free, mobile friendly.", "Photo limit 50KB? Upload, set target, download a form-ready image in seconds."],
+  [54, 200, "reduce-image-to-200kb", "Reduce Image to 200KB", "Reduce Image to 200KB Online Free | toolkit99", "Compress image under 200KB online free. Keep quality, no sign-up.", "Bring any photo under 200KB for admissions and job portals."],
+  [38, null, "passport-photo-20kb", "Passport Photo Under 20KB/50KB", "Passport Photo Under 20KB/50KB for Online Form | toolkit99", "Make passport size photo and compress it under form size limits in one step.", "Crop to passport size and hit the KB limit together — built for Indian exam forms. First make the 35 × 45 mm photo here, then run it through Reduce Image to 20KB or 50KB."],
+];
+export const sizePages = sizeDefs.map(([i, kb, id, heading, title, description, note]) => ({
+  t: tools[i], kb, id, path: "/" + id + "/", heading, title, description, note,
+}));
 export const categoryPages = groups
   .map((name, g) => ({
     id: ["pdf-tools", "image-tools", "text-tools", "calculators", "converters"][
@@ -141,6 +157,41 @@ export const info = [
     "See what stays in your browser and what is sent to the server when you request a file transfer.",
   ],
   [
+    "contact",
+    "Contact toolkit99",
+    "Contact toolkit99 for tool feedback, bug reports and feature requests.",
+  ],
+  [
+    "terms",
+    "Terms of Use",
+    "Terms for using toolkit99 free browser tools and the temporary file transfer service.",
+  ],
+  [
+    "blog/reduce-pdf-size-200kb",
+    "How to Reduce PDF Size to 200KB for Online Forms",
+    "Step-by-step: shrink a PDF under 200KB for exam, job and admission forms without losing readability.",
+  ],
+  [
+    "blog/passport-photo-size-kb-limit",
+    "Passport Photo Size & KB Limit for SSC, Bank, Railway Forms",
+    "Passport photo dimensions and KB limits for Indian exam forms, and how to make a photo that gets accepted.",
+  ],
+  [
+    "blog/signature-under-20kb",
+    "Signature Upload Size: How to Make Signature Under 20KB",
+    "Make a clean signature image under 20KB for SSC, bank and railway form uploads.",
+  ],
+  [
+    "blog/fix-image-size-exam-form",
+    "Photo Rejected? Fix Image Size for Exam Forms (100KB/50KB/20KB)",
+    "Fix photo dimension and KB size rejections on exam and govt job forms.",
+  ],
+  [
+    "blog/merge-pdf-on-mobile",
+    "Merge PDF for Assignments & Documents on Mobile",
+    "Combine photos and PDFs into one document on your phone, then compress it for upload.",
+  ],
+  [
     "how-to-reduce-pdf-size",
     "How to reduce PDF size for an online form",
     "Learn how to meet a PDF upload limit, preserve selectable text and check the readability of a compressed scan.",
@@ -152,7 +203,7 @@ export const info = [
   title: heading + (id === "about" ? "" : " | toolkit99"),
   path: "/" + id + "/",
 }));
-export const pages = [home, ...main, target, ...categoryPages, ...info];
+export const pages = [home, ...main, target, ...sizePages, ...categoryPages, ...info];
 export const byPath = (path) => pages.find((p) => p.path === path);
 export const notFound = {
   id: "404",

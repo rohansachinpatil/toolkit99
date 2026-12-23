@@ -54,3 +54,12 @@ Shared React components live in components/ui. The shadcn configuration in compo
 The breadcrumb uses the supplied SVGs with category and current-tool props. The upload treatment is inspired by [File Upload on 21st.dev](https://21st.dev/@manuarora700/components/file-upload). The existing input, drag-and-drop processing, and file handling remain local to this project.
 
 See [LAUNCH.md](LAUNCH.md) for domain configuration, SEO checks, AdSense preparation and launch steps.
+
+
+## AdSense setup (toolkit99)
+
+Ad serving is off until a real publisher ID is set. Do not invent one.
+
+1. AdSense account (rohanspatil801@gmail.com) publisher ID: `ca-pub-3368820640148501`. toolkit99.online is added there and awaiting review.
+2. Set build environment variable `ADSENSE_PUBLISHER_ID=ca-pub-3368820640148501` where the site is built (Vercel project settings or Worker build env), then redeploy. The build validates the format, adds the `google-adsense-account` meta tag and generates `/ads.txt` automatically — no code edit needed.
+3. Ad placeholders already exist as hidden `#guide-ad` slots on guide pages; they render nothing until approved ad code is added after consent management is configured. Keep ads away from upload, processing and download controls.
