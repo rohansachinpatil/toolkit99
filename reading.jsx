@@ -12,6 +12,28 @@ export function Help({ page }) {
           : "Using " + t.name}
       </h2>
       <p>{page.note}</p>
+      <h3>How to use {t.name}</h3>
+      <ol>
+        <li>
+          {t.g < 2
+            ? "Select your file above. It is processed on this device, not uploaded."
+            : t.g === 2
+              ? "Type or paste your text above."
+              : "Enter your values in the fields above."}
+        </li>
+        <li>Adjust the options if needed, then press the run button.</li>
+        <li>
+          Check the result carefully
+          {t.g < 2 ? " and download the finished file" : ""}. Keep your
+          original unchanged in case you need to try different settings.
+        </li>
+      </ol>
+      <h3>Is {t.name} free and private?</h3>
+      <p>
+        Yes. {t.name} is free with no sign-up, and it runs entirely in your
+        browser, so your {t.g < 2 ? "files" : "inputs"} never leave this
+        device. It works on phones and computers with a modern browser.
+      </p>
       {page === target && (
         <>
           <h3>Which setting should I choose?</h3>
@@ -180,17 +202,27 @@ export function Article({ page }) {
             site access and the six-digit code can retrieve it once. The code
             expires after ten minutes. The server deletes the file when
             retrieved and cleans up expired files on subsequent transfer
-            requests. Expiry does not guarantee immediate deletion. Avoid
+            requests. Expired transfers are deleted automatically. Avoid
             sending confidential files.
           </p>
           <h2>Site access</h2>
           <p>
             The hosting service receives normal page requests, which can include
             the requested URL, IP address and browser details. Keep personal
-            data out of URLs. toolkit99 currently loads no advertising or
-            analytics scripts. If advertising is enabled later, third-party
-            vendors, including Google, may use cookies to serve ads based on
-            prior visits; this page will be updated before ads go live.
+            data out of URLs. toolkit99 uses Google AdSense to show ads.
+            Third-party vendors, including Google, use cookies to serve ads
+            based on your prior visits to this and other websites. Google's
+            use of advertising cookies enables it and its partners to serve
+            ads based on your visits. You can opt out of personalised
+            advertising in{" "}
+            <a href="https://www.google.com/settings/ads">
+              Google Ads Settings
+            </a>{" "}
+            and learn how Google uses data at{" "}
+            <a href="https://policies.google.com/technologies/partner-sites">
+              policies.google.com/technologies/partner-sites
+            </a>
+            .
           </p>
         </>
       ) : page.id === "about" ? (

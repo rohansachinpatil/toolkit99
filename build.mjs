@@ -62,6 +62,14 @@ for (const page of [...pages, notFound]) {
       url,
       description: page.description,
       inLanguage: "en",
+      ...(page.id === "how-to-reduce-pdf-size" || page.id?.startsWith("blog/")
+        ? {
+            headline: page.heading,
+            author: { "@type": "Organization", name: "toolkit99" },
+            publisher: { "@type": "Organization", name: "toolkit99" },
+            dateModified: new Date().toISOString().slice(0, 10),
+          }
+        : {}),
       ...(page.t
         ? {
             applicationCategory: "UtilitiesApplication",
@@ -106,7 +114,11 @@ for (const page of [...pages, notFound]) {
       title +
       '"><meta property="og:description" content="' +
       description +
-      '"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="' +
+      '"><meta property="og:image" content="' +
+      origin +
+      '/og.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' +
+      origin +
+      '/og.svg"><meta name="twitter:title" content="' +
       title +
       '"><meta name="twitter:description" content="' +
       description +
@@ -117,7 +129,12 @@ for (const page of [...pages, notFound]) {
       }).replaceAll("<", "\\u003c") +
       "</script>";
   if (publisher)
-    head += '<meta name="google-adsense-account" content="' + publisher + '">';
+    head +=
+      '<meta name="google-adsense-account" content="' +
+      publisher +
+      '"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
+      publisher +
+      '" crossorigin="anonymous"></script>';
   if (verification && !page.id)
     head +=
       '<meta name="google-site-verification" content="' + verification + '">';
@@ -144,7 +161,17 @@ routes["/robots.txt"] =
   "/sitemap.xml\n";
 routes["/sitemap.xml"] =
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-  pages.map((p) => "<url><loc>" + origin + p.path + "</loc></url>").join("\n") +
+  pages
+    .map(
+      (p) =>
+        "<url><loc>" +
+        origin +
+        p.path +
+        "</loc><lastmod>" +
+        new Date().toISOString().slice(0, 10) +
+        "</lastmod></url>",
+    )
+    .join("\n") +
   "</urlset>";
 if (publisher)
   routes["/ads.txt"] =
