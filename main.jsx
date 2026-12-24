@@ -69,7 +69,8 @@ import "@fontsource-variable/dm-sans";
 import "./style.css";
 import "./tools.css";
 import "./minimal.css";
-const popular = [0, 1, 6, 7, 9, 24, 25, 37];
+const popular = [0, 1, 6, 7, 9, 24, 25, 37].map((i) => tools[i]);
+const toolsByGroup = groups.map((_, g) => tools.filter((t) => t.g === g));
 const icons = [
   Files,
   Scissors,
@@ -198,7 +199,8 @@ function Art() {
   );
 }
 
-function Cards({ list }) {
+// Keep the directory intact while the user types in the search box.
+const Cards = React.memo(function Cards({ list }) {
   return (
     <div className="grid">
       {list.map((t) => (
@@ -210,27 +212,30 @@ function Cards({ list }) {
       ))}
     </div>
   );
-}
+});
 function Home({ route }) {
   let [q, set] = useState(""),
     [group, filter] = useState(-1),
     [recent, update] = useState([]),
     input = useRef(),
     [active, highlight] = useState(0);
-  useEffect(() => update(read("recent", [])), []);
-  const match = tools.filter((t) =>
-    q
-      .toLowerCase()
-      .replace(/\d+\s*kb/g, "")
-      .replace(/\b(under|to|below|less than|free|online)\b/g, "")
-      .trim()
-      .split(/\s+/)
-      .every((k) =>
-        (t.name + " " + t.desc + " " + groups[t.g])
-          .toLowerCase()
-          .includes(k.replace("compressor", "compress")),
-      ),
-  );
+  useEffect(() => {
+    const saved = read("recent", []);
+    if (Array.isArray(saved) && saved.length) update(saved);
+  }, []);
+  const terms = q
+    .toLowerCase()
+    .replace(/\d+\s*kb/g, "")
+    .replace(/\b(under|to|below|less than|free|online)\b/g, "")
+    .trim()
+    .split(/\s+/)
+    .map((term) => term.replace("compressor", "compress"));
+  const match = q
+    ? tools.filter((t) => {
+        const text = (t.name + " " + t.desc + " " + groups[t.g]).toLowerCase();
+        return terms.every((term) => text.includes(term));
+      })
+    : [];
   useEffect(() => {
     function focus(e) {
       if (
@@ -373,7 +378,7 @@ function Home({ route }) {
               All tools
             </a>
           </h2>
-          <Cards list={popular.map((i) => tools[i])} />
+          <Cards list={popular} />
         </section>
         <div className="size-link">
           <a href={target.path}>Compress PDF to 200KB</a>
@@ -397,7 +402,7 @@ function Home({ route }) {
               >
                 {v}
                 <span>
-                  {i ? tools.filter((t) => t.g === i - 1).length : "99+"}
+                  {i ? toolsByGroup[i - 1].length : "99+"}
                 </span>
               </button>
             ))}
@@ -409,7 +414,7 @@ function Home({ route }) {
                   <h2>
                     <a href={categoryPages[g].path}>{name} tools</a>
                   </h2>
-                  <Cards list={tools.filter((t) => t.g === g)} />
+                  <Cards list={toolsByGroup[g]} />
                 </section>
               ),
           )}
@@ -431,8 +436,8 @@ function Home({ route }) {
                 "The compressor aims for a size limit. Balanced and Smallest render pages as images, so links and selectable text are lost. Keep text retains the original page content but may save fewer bytes.",
               ],
               [
-                "Can I use dark mode?",
-                "Use the theme button beside Send a file to cycle through automatic, dark and light modes.",
+                "How can I clear my recent tools?",
+                "Select Clear beside Recent on the homepage to remove the list from this browser.",
               ],
             ].map(([q, a]) => (
               <AccordionItem key={q} value={q}>
@@ -732,7 +737,7 @@ export function App({ path }) {
               Compress PDF to 200KB
             </a>
           )}
-          <Cards list={tools.filter((t) => t.g === page.g)} />
+          <Cards list={toolsByGroup[page.g]} />
         </main>
       ) : (
         <Article page={page} />

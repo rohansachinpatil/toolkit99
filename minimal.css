@@ -154,6 +154,11 @@ section {
 .card:focus-visible {
   outline-offset: -3px;
 }
+/* Leave all links in the HTML and defer layout of offscreen card contents. */
+#directory .card {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 100px;
+}
 .card:hover,
 .card:active {
   transform: none;

@@ -212,31 +212,38 @@ export function Article({ page }) {
           <p>
             Our 99+ tools run in your browser. toolkit99 does not send the
             documents, images, text or values entered into those tools to the
-            transfer server. This browser stores your theme and up to four
-            recently opened tool names. Use Clear beside Recent to remove them.
+            transfer server. This browser stores identifiers for up to four
+            recently opened tools. Use Clear beside Recent to remove them.
           </p>
           <h2>File transfers</h2>
           <p>
             Send a file is a separate service. Selecting Upload &amp; get code
             sends the file and its name to temporary server storage. Anyone with
             site access and the six-digit code can retrieve it once. The code
-            expires after ten minutes. The server deletes the file when
-            retrieved and cleans up expired files on subsequent transfer
-            requests. Cleanup timing can depend on the storage service and later requests. Avoid
-            sending confidential files.
+            expires after ten minutes.{" "}
+            {import.meta.env.VERCEL_TRANSFER
+              ? "The server deletes each file part as it is retrieved. Unclaimed parts expire within 15 minutes and 10 seconds of storage. We use a short-lived record of a hashed IP address to limit transfer requests."
+              : "The server deletes the file when retrieved and cleans up expired files on subsequent transfer requests."}{" "}
+            Avoid sending confidential files.
           </p>
           <h2>Site access and advertising</h2>
           <p>
             The hosting service receives normal page requests, which can include
             the requested URL, IP address and browser details. Keep personal
-            data out of URLs. toolkit99 integrates Google AdSense; ads may appear after approval. Google and other advertising vendors may place or read cookies, use web beacons, IP addresses and other identifiers to deliver, personalise and measure advertising, prevent fraud and report performance. Third-party vendors, including Google, may serve ads based on your prior visits to this and other websites. Google's
-            use of advertising cookies enables it and its partners to serve
-            ads based on your visits. You can opt out of personalised
-            advertising in{" "}
-            <a href="https://www.google.com/settings/ads">
-              Google Ads Settings
-            </a>{" "}
-            and learn how Google uses data at{" "}
+            data out of URLs. This site uses Google AdSense. Google and its
+            advertising partners may use cookies, web beacons, IP addresses
+            and other identifiers to deliver and measure ads, prevent fraud
+            and personalise ads based on visits to this and other sites.
+          </p>
+          <h2>Advertising choices</h2>
+          <p>
+            If Google displays a privacy message here, you can revisit your
+            choices using the privacy settings link at the bottom of the page.
+            You can also manage personalised Google ads in{" "}
+            <a href="https://myadcenter.google.com/">My Ad Center</a> and
+            opt out of interest-based advertising from participating vendors
+            at <a href="https://optout.aboutads.info/">YourAdChoices</a>.
+            Learn how Google uses data at{" "}
             <a href="https://policies.google.com/technologies/partner-sites">
               policies.google.com/technologies/partner-sites
             </a>

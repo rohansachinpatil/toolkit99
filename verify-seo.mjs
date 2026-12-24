@@ -6,6 +6,11 @@ import handler from './dist/server/index.js'
 const base=siteOrigin
 const get=path=>handler.fetch(new Request(new URL(path,base)),{})
 const sitemap=await (await get('/sitemap.xml')).text()
+const preview=read('dist/client/og.png')
+assert.equal(preview.subarray(1,4).toString(),'PNG')
+assert.deepEqual([preview.readUInt32BE(16),preview.readUInt32BE(20)],[1200,630])
+const font=read('dist/client/index.html','utf8').match(/<link rel="preload" href="(\/assets\/dm-sans-latin-wght-normal-[^"]+\.woff2)" as="font"[^>]*crossorigin/)
+assert(font && read('dist/client'+font[1]).length,'Missing preloaded font')
 assert.equal(sitemap.match(/<loc>/g).length,pages.length)
 assert((await (await get('/robots.txt')).text()).includes(base+'/sitemap.xml'))
 let targets=new Set(),titles=new Set(),descriptions=new Set()
@@ -17,6 +22,9 @@ for(let page of pages){
  assert.equal(html.match(/<h1[ >]/g)?.length,1,page.path)
  assert(html.includes('rel="canonical" href="'+base+page.path+'"'))
  assert(html.includes('property="og:url" content="'+base+page.path+'"'),page.path+' Open Graph URL')
+ assert(html.includes('property="og:image" content="'+base+'/og.png"'),page.path+' Open Graph image')
+ assert(html.includes('name="twitter:image" content="'+base+'/og.png"'),page.path+' Twitter image')
+ assert(html.includes(font[0]),page.path+' font preload')
  assert(!html.includes('name="robots" content="noindex"'),page.path+' accidentally noindex')
  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
  assert.equal(graph[0].url,base+page.path)
