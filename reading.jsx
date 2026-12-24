@@ -2,6 +2,19 @@ import React from "react";
 import { tools } from "./catalog";
 import { target, sizePages, related, href, categoryPages, info } from "./pages";
 
+const examples = {
+  0: ["How do I combine an assignment and a cover page?", "Add the cover PDF first, then the assignment. If the cover is a photo, convert it with JPG to PDF first. A two-page cover and a six-page assignment should yield eight pages. Open the result to confirm the order.", "/jpg-to-pdf/", "Convert a photo to PDF"],
+  6: ["What if the compressed file is still too large?", "A selectable-text PDF may already be efficiently encoded. Keep text can preserve the original page content but is not a guarantee of a smaller file. Balanced and Smallest rasterize pages, so inspect fine print and do not expect links or forms to remain interactive.", "/delete-pages/", "Remove unnecessary pages"],
+  7: ["When is JPG better than PNG?", "JPG is often convenient for photographs; PNG can retain sharp edges in diagrams and screenshots. Exported pages are images, not editable text. Unzip the download and inspect the pages at the intended display size.", "/pdf-to-png/", "Convert PDF to PNG"],
+  9: ["How can I make a PDF from phone photos?", "Photograph each page square-on in even light. Crop unwanted margins before adding the photos in reading order. Each image becomes a page; review the PDF before submitting it.", "/crop-image/", "Crop a photo"],
+  24: ["What is the difference between KB and pixels?", "KB describes how much storage a file uses, while pixels describe its dimensions. A 50KB target does not guarantee a particular width or height. Check both requirements after compression; JPEG output may have smaller dimensions.", "/resize-image/", "Set image dimensions"],
+  25: ["How can I resize without stretching a photo?", "Keep the original aspect ratio when selecting the new dimensions. For example, an 800 × 600 image can become 400 × 300. If the destination needs a square, crop first instead of stretching.", "/crop-image/", "Crop before resizing"],
+  37: ["Can this remove a complex photo background?", "This tool removes white or near-white pixels, not arbitrary backgrounds using AI. White parts of the foreground may also become transparent. Adjust the threshold gradually and inspect the PNG against a dark background.", "/jpg-to-png/", "Convert JPG to PNG"],
+  38: ["Will every application accept this passport photo?", "The maker targets 35 × 45 mm at 300 dpi. Requirements vary by authority and application, so check the official instructions for background, pose, dimensions and file size. Compression can alter pixel dimensions.", "/reduce-image-to-50kb/", "Compress the finished photo"],
+  52: ["How should I prepare a signature scan?", "Use dark ink on plain paper, photograph it evenly and crop extra margins. Adjust the threshold until the strokes are clear. Check the official form requirements before resizing or compressing the cleaned file.", "/reduce-image-to-20kb/", "Compress a signature image"],
+  54: ["What if my photo is already below the limit?", "Check whether the portal also specifies minimum dimensions or file size. Recompressing an already small image can lose detail. Keep the original if it meets every requirement, and inspect each new copy.", "/resize-image/", "Check the required dimensions"],
+  64: ["Why does valid-looking JSON fail?", "JSON requires double quotes around object keys and string values. Trailing commas, comments and unescaped line breaks inside strings are invalid. Formatting adds indentation; it does not verify that the data matches an application schema.", "/json-minifier/", "Minify valid JSON"],
+};
 export function Help({ page }) {
   const t = page.t;
   return (
@@ -34,6 +47,13 @@ export function Help({ page }) {
         browser, so your {t.g < 2 ? "files" : "inputs"} never leave this
         device. It works on phones and computers with a modern browser.
       </p>
+      {examples[t.index] && (
+        <section>
+          <h3>{examples[t.index][0]}</h3>
+          <p>{examples[t.index][1]}</p>
+          <a href={examples[t.index][2]}>{examples[t.index][3]}</a>
+        </section>
+      )}
       {page === target && (
         <>
           <h3>Which setting should I choose?</h3>
@@ -118,7 +138,7 @@ const guides = {
     links: [["/compress-pdf-to-200kb/", "Compress PDF to 200KB"], ["/compress-pdf/", "Compress PDF (any size)"], ["/jpg-to-pdf/", "JPG to PDF"]],
   },
   "blog/passport-photo-size-kb-limit": {
-    intro: "Most Indian forms want a 35 x 45 mm passport photo, usually between 20KB and 100KB. Wrong size or a blurry crop is the top rejection reason.",
+    intro: "Photo requirements vary by Indian exam, employer and application. Some forms specify dimensions and a separate KB range. Check the latest official instructions; 35 × 45 mm is one common format, not a universal rule.",
     steps: [
       ["Crop to size", "Make the 35 x 45 mm photo with the passport maker. Face centred, plain background, no shadows."],
       ["Hit the KB limit", "If the form caps size, run the photo through Reduce Image to 50KB or 20KB."],
@@ -127,7 +147,7 @@ const guides = {
     links: [["/passport-photo-maker/", "Passport Photo Maker"], ["/reduce-to-100-kb/", "Reduce image to 100KB"], ["/reduce-image-to-50kb/", "Reduce image to 50KB"]],
   },
   "blog/signature-under-20kb": {
-    intro: "SSC, bank and railway forms usually want a signature under 20KB. A phone photo of your signature is often 2MB — here is how to fix it.",
+    intro: "Some exam or recruitment forms specify a 20KB signature limit; others specify a different range and pixel dimensions. Use the current official instructions as the source of truth.",
     steps: [
       ["Sign on white paper", "Use a dark pen on plain white paper, in good light, no shadows."],
       ["Clean it", "Run the photo through Signature Cleaner to isolate the ink on white."],
@@ -136,11 +156,11 @@ const guides = {
     links: [["/signature-cleaner/", "Signature Cleaner"], ["/reduce-image-to-20kb/", "Reduce image to 20KB"], ["/crop-image/", "Crop Image"]],
   },
   "blog/fix-image-size-exam-form": {
-    intro: "Photo rejected? Forms check two things: pixel dimensions and file size in KB. Fixing only one still gets rejected.",
+    intro: "If a portal rejects a photo, read its error message. It may check pixel dimensions, byte count, file format or image content. Fix the failed requirement and review the others before resubmitting.",
     steps: [
       ["Resize first", "Set exact pixel dimensions if the form gives them, for example 200 x 230 px."],
       ["Then compress", "Reduce to the KB limit: 100KB, 50KB or 20KB depending on the form."],
-      ["Use JPG", "JPG is far smaller than PNG for photos. Convert first if needed."],
+      ["Use JPG", "JPEG often uses less space for photographs than PNG. Convert only if the form accepts JPEG; keep a copy of the original."],
     ],
     links: [["/resize-image/", "Resize Image"], ["/compress-image/", "Compress Image"], ["/reduce-to-100-kb/", "Reduce image to 100KB"]],
   },
@@ -202,16 +222,14 @@ export function Article({ page }) {
             site access and the six-digit code can retrieve it once. The code
             expires after ten minutes. The server deletes the file when
             retrieved and cleans up expired files on subsequent transfer
-            requests. Expired transfers are deleted automatically. Avoid
+            requests. Cleanup timing can depend on the storage service and later requests. Avoid
             sending confidential files.
           </p>
-          <h2>Site access</h2>
+          <h2>Site access and advertising</h2>
           <p>
             The hosting service receives normal page requests, which can include
             the requested URL, IP address and browser details. Keep personal
-            data out of URLs. toolkit99 uses Google AdSense to show ads.
-            Third-party vendors, including Google, use cookies to serve ads
-            based on your prior visits to this and other websites. Google's
+            data out of URLs. toolkit99 integrates Google AdSense; ads may appear after approval. Google and other advertising vendors may place or read cookies, use web beacons, IP addresses and other identifiers to deliver, personalise and measure advertising, prevent fraud and report performance. Third-party vendors, including Google, may serve ads based on your prior visits to this and other websites. Google's
             use of advertising cookies enables it and its partners to serve
             ads based on your visits. You can opt out of personalised
             advertising in{" "}
@@ -232,6 +250,8 @@ export function Article({ page }) {
             in one browser tab. The tools work locally so you can try several
             settings without uploading the same document each time.
           </p>
+          <h2>Who operates toolkit99?</h2>
+          <p>Toolkit99 is operated by ok cool., a digital agency in Nashik, India. We welcome bug reports and suggestions through our <a href="/contact/">contact page</a>. Read our <a href="/privacy/">privacy policy</a> for the distinction between local tools, temporary transfers and advertising.</p>
           <h2>What to check before you submit</h2>
           <p>
             Keep the original file. Check its replacement for readability,
