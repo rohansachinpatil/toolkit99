@@ -3,6 +3,13 @@
   "framework": "vite",
   "buildCommand": "npm run build && node verify-seo.mjs",
   "outputDirectory": "dist/client",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:slug([a-z0-9-]+)/index.html", "destination": "/:slug/", "permanent": true },
+    { "source": "/blog/:slug([a-z0-9-]+)/index.html", "destination": "/blog/:slug/", "permanent": true },
+    { "source": "/:slug((?!api$|assets$)[a-z0-9-]+)", "destination": "/:slug/", "permanent": true },
+    { "source": "/blog/:slug([a-z0-9-]+)", "destination": "/blog/:slug/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

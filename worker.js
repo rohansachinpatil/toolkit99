@@ -5,7 +5,7 @@ function servePage(req,env,url,path){
  if(routes[full]&&path!==full)return Response.redirect(new URL(full+url.search,url),301)
  const page=routes[path]
  if(page)return new Response(req.method==="HEAD"?null:page,{headers:{"Content-Type":(path.endsWith(".txt")?"text/plain":path.endsWith(".xml")?"application/xml":"text/html")+"; charset=utf-8"}})
- if(path.startsWith('/assets/')||path==='/icon.svg')return env.ASSETS?.fetch(req)??new Response(null,{status:404})
+ if(path.startsWith('/assets/')||path==='/icon.svg'||path==='/og.png'||path==='/og.svg')return env.ASSETS?.fetch(req)??new Response(null,{status:404})
  return new Response(routes['/404.html']||'Not found',{status:404,headers:{"Content-Type":"text/html; charset=utf-8"}})
 }
 

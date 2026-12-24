@@ -115,9 +115,10 @@ for (const page of [...pages, notFound]) {
       description +
       '"><meta property="og:image" content="' +
       origin +
-      '/og.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' +
+      '/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
+      '<meta property="og:image:alt" content="toolkit99 — 99+ free PDF, image and everyday tools"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' +
       origin +
-      '/og.svg"><meta name="twitter:title" content="' +
+      '/og.png"><meta name="twitter:image:alt" content="toolkit99 — 99+ free PDF, image and everyday tools"><meta name="twitter:title" content="' +
       title +
       '"><meta name="twitter:description" content="' +
       description +
