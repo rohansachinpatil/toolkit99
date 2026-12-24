@@ -19,6 +19,12 @@ if (publisher && !/^ca-pub-\d{16}$/.test(publisher))
   throw Error("Invalid AdSense publisher ID");
 if (verification && !/^[a-zA-Z0-9_-]+$/.test(verification))
   throw Error("Invalid verification value");
+// Keep the www URL-prefix verification tag published for Google's ongoing checks.
+// Preserve any additional verification supplied by the hosting environment.
+const homepageVerifications = new Set();
+if (origin === "https://www.toolkit99.online")
+  homepageVerifications.add("8BDvsmnCSzshOMwC425bnmzAAQHueE0ou_tjtMwVKxM");
+if (verification) homepageVerifications.add(verification);
 await build({
   logLevel: "error",
   build: {
@@ -135,9 +141,10 @@ for (const page of [...pages, notFound]) {
       '"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
       publisher +
       '" crossorigin="anonymous"></script>';
-  if (verification && !page.id)
-    head +=
-      '<meta name="google-site-verification" content="' + verification + '">';
+  if (page.path === "/") {
+    for (const token of homepageVerifications)
+      head += '<meta name="google-site-verification" content="' + token + '" />';
+  }
   const markup = renderToString(createElement(App, { path: page.path }));
   const html = shell
     .replace("</head>", () => head + "</head>")
