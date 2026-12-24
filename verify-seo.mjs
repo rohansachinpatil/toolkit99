@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {pages,categoryPages,home,target} from './pages.js'
 import handler from './dist/server/index.js'
 const base=siteOrigin
+const wwwVerification='<meta name="google-site-verification" content="8BDvsmnCSzshOMwC425bnmzAAQHueE0ou_tjtMwVKxM" />'
 const get=path=>handler.fetch(new Request(new URL(path,base)),{})
 const sitemap=await (await get('/sitemap.xml')).text()
 const preview=read('dist/client/og.png')
@@ -18,6 +19,10 @@ for(let page of pages){
  let res=await get(page.path);assert.equal(res.status,200)
  let html=await res.text()
  assert.equal(html,read('dist/client'+page.path+'index.html','utf8'))
+ if(base==='https://www.toolkit99.online'){
+  const head=html.match(/<head>([\s\S]*?)<\/head>/)[1]
+  assert.equal(head.split(wwwVerification).length-1,page===home?1:0,page.path+' Google verification tag')
+ }
  assert(sitemap.includes('<loc>'+base+page.path+'</loc>'))
  assert.equal(html.match(/<h1[ >]/g)?.length,1,page.path)
  assert(html.includes('rel="canonical" href="'+base+page.path+'"'))
