@@ -67,7 +67,6 @@ for (const page of [...pages, notFound]) {
             headline: page.heading,
             author: { "@type": "Organization", name: "toolkit99" },
             publisher: { "@type": "Organization", name: "toolkit99" },
-            dateModified: new Date().toISOString().slice(0, 10),
           }
         : {}),
       ...(page.t
@@ -128,7 +127,7 @@ for (const page of [...pages, notFound]) {
         "@graph": schema,
       }).replaceAll("<", "\\u003c") +
       "</script>";
-  if (publisher)
+  if (publisher && page !== notFound)
     head +=
       '<meta name="google-adsense-account" content="' +
       publisher +
@@ -167,9 +166,7 @@ routes["/sitemap.xml"] =
         "<url><loc>" +
         origin +
         p.path +
-        "</loc><lastmod>" +
-        new Date().toISOString().slice(0, 10) +
-        "</lastmod></url>",
+        "</loc></url>",
     )
     .join("\n") +
   "</urlset>";

@@ -16,17 +16,24 @@ for(let page of pages){
  assert(sitemap.includes('<loc>'+base+page.path+'</loc>'))
  assert.equal(html.match(/<h1[ >]/g)?.length,1,page.path)
  assert(html.includes('rel="canonical" href="'+base+page.path+'"'))
+ assert(html.includes('property="og:url" content="'+base+page.path+'"'),page.path+' Open Graph URL')
+ assert(!html.includes('name="robots" content="noindex"'),page.path+' accidentally noindex')
  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
  assert.equal(graph[0].url,base+page.path)
  if(page.t){assert.equal(graph[1].itemListElement.at(-1).item,base+page.path);assert(html.includes('<form'))}
  titles.add(html.match(/<title>(.*?)<\/title>/)[1]);descriptions.add(html.match(/name="description" content="([^"]+)"/)[1])
  for(let [,path] of html.matchAll(/<a [^>]*?href="(\/[^"#?]*)/g))targets.add(path)
 }
+assert.equal(new Set(pages.map(p=>p.path)).size,pages.length,'Duplicate route')
+for (const id of ['about','contact','privacy','terms']) assert(targets.has('/'+id+'/'),'Missing trust page '+id)
 assert.equal(pages.length,titles.size);assert.equal(pages.length,descriptions.size)
 for(let p of targets)assert(pages.some(o=>o.path===p),'Missing '+p)
 for(let p of pages)assert(targets.has(p.path),'Orphan '+p.path)
 assert.equal((await get('/missing-page/')).status,404)
 assert.equal((await get('/merge-pdf')).status,301)
-assert.equal((await get('/ads.txt')).status,process.env.ADSENSE_PUBLISHER_ID?200:404)
+const ads=await get('/ads.txt')
+assert.equal(ads.status,process.env.ADSENSE_PUBLISHER_ID?200:404)
+if(process.env.ADSENSE_PUBLISHER_ID) assert.equal((await ads.text()).trim(),'google.com, '+process.env.ADSENSE_PUBLISHER_ID.slice(3)+', DIRECT, f08c47fec0942fa0')
+assert(!(await (await get('/missing-page/')).text()).includes('adsbygoogle.js'),'No ads on 404')
 console.log('Verified',pages.length,'pages, titles, descriptions, structured data, canonical tags, sitemap, links, status codes and ads.txt state.')
 

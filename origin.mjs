@@ -1,8 +1,4 @@
-const host =
-  process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+// Keep canonical URLs on the public domain even if a Vercel preview omits SITE_ORIGIN.
 export const siteOrigin = new URL(
-  process.env.SITE_ORIGIN ||
-    (host
-      ? "https://" + host
-      : "https://localhost:4179"),
+  process.env.SITE_ORIGIN || "https://www.toolkit99.online",
 ).origin;
