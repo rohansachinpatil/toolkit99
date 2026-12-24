@@ -268,16 +268,19 @@ function Home({ route }) {
   let found = match.slice(0, 6);
   function url(t) {
     let kb = q.match(/(\d+)\s*kb/i);
-    return t.index === 6 && kb?.[1] === "200"
-      ? target.path
-      : href(t) + (kb && [6, 24].includes(t.index) ? "?kb=" + kb[1] : "");
+    const size = Number(kb?.[1]);
+    if (t.index === 6 && size === 200) return target.path;
+    const landing = sizePages.find((p) => p.kb === size &&
+      (p.t.index === t.index || ([24, 54].includes(t.index) && p.t.index === 54)));
+    return landing?.path || href(t) + (kb && [6, 24, 54].includes(t.index) ? "?kb=" + kb[1] : "");
   }
   return (
     <>
       <div className="hero">
         <div className="wrap">
           <Art />
-          <h1>What do you need to do?</h1>
+          <h1>Free online PDF, image &amp; everyday tools</h1>
+          <p>Merge PDFs, compress photos, resize images, format text and calculate everyday values. No sign-up required; tool inputs are processed in your browser.</p>
           <div className="finder" data-shadow="box">
             <Search />
             <input
@@ -374,7 +377,6 @@ function Home({ route }) {
         </section>
         <div className="size-link">
           <a href={target.path}>Compress PDF to 200KB</a>
-          <a href="/reduce-image-to-50kb/">Reduce a photo to 50KB</a>
           <a href="/passport-photo-maker/">Passport photo maker</a>
           {sizePages.map((s) => (
             <a href={s.path} key={s.id}>{s.heading}</a>
@@ -463,7 +465,7 @@ function Tool({ page }) {
     const kb = new URLSearchParams(location.search).get("kb");
     if (
       !fixed &&
-      [6, 24].includes(n) &&
+      [6, 24, 54].includes(n) &&
       kb &&
       /^\d{1,6}$/.test(kb) &&
       Number(kb) > 0
@@ -518,7 +520,7 @@ function Tool({ page }) {
 
   return (
     <main className="tool">
-      <Breadcrumb category={groups[t.g]} categoryIndex={t.g} current={t.name} />
+      <Breadcrumb category={groups[t.g]} categoryIndex={t.g} current={page.heading} />
       <div className="title">
         <h1>{page.heading}</h1>
         <p>
