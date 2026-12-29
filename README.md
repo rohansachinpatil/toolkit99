@@ -1,4 +1,4 @@
-# toolkit99.
+# Toolkit99 — Online Utility Toolkit
 
 A React and Vite utility site. The directory contains 24 PDF tools, 31 image tools, 33 text and code tools, 23 calculators and 16 converters. The eye mascot follows the pointer, blinks, and responds to taps. Press / to search, or open a tool by its direct URL. Legacy hash links are forwarded to the equivalent page.
 
