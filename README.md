@@ -1,4 +1,4 @@
-# toolkit99.
+# Toolkit99 — Online Utility Toolkit
 
 A React and Vite utility site. The directory contains 24 PDF tools, 31 image tools, 33 text and code tools, 23 calculators and 16 converters. The eye mascot follows the pointer, blinks, and responds to taps. Press / to search, or open a tool by its direct URL. Legacy hash links are forwarded to the equivalent page.
 
@@ -63,3 +63,7 @@ Ad serving is off until a real publisher ID is set. Do not invent one.
 1. AdSense account (rohanspatil801@gmail.com) publisher ID: `ca-pub-3368820640148501`. toolkit99.online is added there and awaiting review.
 2. Set build environment variable `ADSENSE_PUBLISHER_ID=ca-pub-3368820640148501` where the site is built (Vercel project settings or Worker build env), then redeploy. The build validates the format, adds the `google-adsense-account` meta tag and generates `/ads.txt` automatically — no code edit needed.
 3. Ad placeholders already exist as hidden `#guide-ad` slots on guide pages; they render nothing until approved ad code is added after consent management is configured. Keep ads away from upload, processing and download controls.
+
+## Live Demo
+
+[Open toolkit99](https://toolkit99.vercel.app)
