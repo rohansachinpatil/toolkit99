@@ -66,4 +66,4 @@ Ad serving is off until a real publisher ID is set. Do not invent one.
 
 ## Live Demo
 
-[Open toolkit99](https://toolkit99.vercel.app)
+[Open the live Toolkit99 utility hub](https://toolkit99.vercel.app)
