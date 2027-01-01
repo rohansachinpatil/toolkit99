@@ -67,3 +67,7 @@ Ad serving is off until a real publisher ID is set. Do not invent one.
 ## Live Demo
 
 [Open the live Toolkit99 utility hub](https://toolkit99.online)
+
+## Popular tools
+
+- [Compress PDF to 200KB](https://www.toolkit99.online/compress-pdf-to-200kb/)
